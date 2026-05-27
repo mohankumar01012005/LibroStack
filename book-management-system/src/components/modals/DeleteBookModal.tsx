@@ -55,7 +55,7 @@ const DeleteBookModal = ({
     return null;
 
   return (
-    <div className="fixed inset-0 z-[999] flex items-center justify-center">
+    <div className="fixed inset-0 z-999 flex items-center justify-center">
       {/* Overlay */}
       <div
         onClick={onClose}
@@ -72,7 +72,7 @@ const DeleteBookModal = ({
           relative
           w-[95%]
           max-w-md
-          rounded-[32px]
+          rounded-4xl
           overflow-hidden
           bg-white
           shadow-[0_20px_80px_rgba(0,0,0,0.25)]

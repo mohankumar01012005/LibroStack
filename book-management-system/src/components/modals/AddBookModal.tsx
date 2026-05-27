@@ -46,6 +46,7 @@ const AddBookModal = ({
     resolver: zodResolver(bookSchema),
   });
 
+  // eslint-disable-next-line react-hooks/incompatible-library
   const coverPreview = watch("coverImage");
 
   const titlePreview = watch("title");
@@ -96,9 +97,9 @@ const AddBookModal = ({
   return (
     <div
   className="
-    fixed inset-0 z-[999]
+    fixed inset-0 z-999
     flex items-center justify-center
-    overflow-hidden  overflow-hidden
+    overflow-hidden
   "
 >
       {/* Overlay */}
@@ -121,7 +122,7 @@ const AddBookModal = ({
   h-[92vh]
   max-h-[92vh]
   overflow-hidden
-  rounded-[32px]
+  rounded-4xl
   border border-white/20
   bg-white/80
   backdrop-blur-2xl
@@ -140,7 +141,7 @@ const AddBookModal = ({
             flex-col
             justify-between
             p-10
-            bg-gradient-to-br
+            bg-linear-to-br
             from-blue-700
             via-blue-600
             to-indigo-700
@@ -185,7 +186,7 @@ const AddBookModal = ({
 
           {/* Book Preview */}
           <div className="relative z-10 flex justify-center">
-            <div className="w-[280px]">
+            <div className="w-70">
               <div
                 className="
                   rounded-[28px]
@@ -196,7 +197,7 @@ const AddBookModal = ({
                   shadow-2xl
                 "
               >
-                <div className="h-[360px] bg-black/10">
+                <div className="h-90 bg-black/10">
                   {coverPreview ? (
                     <img
                       src={coverPreview}

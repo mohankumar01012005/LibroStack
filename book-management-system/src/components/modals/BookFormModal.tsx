@@ -117,6 +117,7 @@ const BookFormModal = ({
   }, [initialData, reset]);
 
   const coverPreview =
+    // eslint-disable-next-line react-hooks/incompatible-library
     watch("coverImage");
 
   const titlePreview =
@@ -194,7 +195,7 @@ const BookFormModal = ({
   return (
     <div
       className="
-        fixed inset-0 z-[999]
+        fixed inset-0 z-999
         flex items-center justify-center
         overflow-hidden
       "
@@ -238,7 +239,7 @@ const BookFormModal = ({
             flex-col
             justify-between
             p-10
-            bg-gradient-to-br
+            bg-linear-to-br
             from-blue-700
             via-blue-600
             to-indigo-700
@@ -290,7 +291,7 @@ const BookFormModal = ({
 
           {/* Preview */}
           <div className="relative z-10 flex justify-center">
-            <div className="w-[280px]">
+            <div className="w-70">
               <div
                 className="
                   rounded-[28px]
@@ -301,7 +302,7 @@ const BookFormModal = ({
                   shadow-2xl
                 "
               >
-                <div className="h-[360px] bg-black/10">
+                <div className="h-90 bg-black/10">
                   {coverPreview ? (
                     <img
                       src={coverPreview}

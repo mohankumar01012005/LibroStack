@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface Props {
   title: string;
@@ -12,7 +12,7 @@ const PageHeader = ({
   action,
 }: Props) => {
   return (
-    <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between gap-6">
+    <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
       <div>
         <h1 className="text-4xl font-bold text-slate-900">
           {title}

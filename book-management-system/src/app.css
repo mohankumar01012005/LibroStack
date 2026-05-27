@@ -2,6 +2,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
 html,
 body,
 #root {
@@ -13,13 +18,26 @@ body {
   margin: 0;
   padding: 0;
 
-  background: #f8fafc;
+  font-family: Arial, Helvetica, sans-serif;
+
+  background-color: #f8fafc;
 
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
 }
 
-.dark body {
-  background: #020617;
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
 }

@@ -26,7 +26,7 @@ const BookDetailsDrawer = ({
   return (
     <AnimatePresence>
       {isOpen && book && (
-        <div className="fixed inset-0 z-[999]">
+        <div className="fixed inset-0 z-999">
           {/* Overlay */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -62,8 +62,7 @@ const BookDetailsDrawer = ({
             }}
             className="
               absolute right-0 top-0
-              h-full w-full
-              w-full sm:w-full sm:max-w-2xl
+              h-full w-full sm:w-full sm:max-w-2xl
               bg-white/95
               backdrop-blur-2xl
               shadow-[0_10px_80px_rgba(0,0,0,0.25)]
@@ -120,7 +119,7 @@ const BookDetailsDrawer = ({
                     overflow-hidden
                     shadow-[0_10px_40px_rgba(0,0,0,0.18)]
                     border border-slate-200
-                    h-[360px]
+                    h-90
                   "
                 >
                   <img
@@ -198,7 +197,7 @@ const BookDetailsDrawer = ({
                     <div
                       className="
                         rounded-3xl
-                        bg-gradient-to-br
+                        bg-linear-to-br
                         from-slate-50
                         to-slate-100
                         border border-slate-200
@@ -222,7 +221,7 @@ const BookDetailsDrawer = ({
                     <div
                       className="
                         rounded-3xl
-                        bg-gradient-to-br
+                        bg-linear-to-br
                         from-blue-50
                         to-blue-100
                         border border-blue-100
@@ -246,7 +245,7 @@ const BookDetailsDrawer = ({
                     <div
                       className="
                         rounded-3xl
-                        bg-gradient-to-br
+                        bg-linear-to-br
                         from-indigo-50
                         to-indigo-100
                         border border-indigo-100
@@ -292,7 +291,7 @@ const BookDetailsDrawer = ({
                         }}
                         className="
                           h-full
-                          bg-gradient-to-r
+                          bg-linear-to-r
                           from-blue-500
                           to-blue-700
                           rounded-full
@@ -311,8 +310,8 @@ const BookDetailsDrawer = ({
 
                 <div
                   className="
-                    rounded-[32px]
-                    bg-gradient-to-br
+                    rounded-4xl
+                    bg-linear-to-br
                     from-slate-50
                     to-slate-100
                     border border-slate-200

@@ -1,13 +1,51 @@
 import {
-  Bell,
+  
   Search,
   Moon,
   SlidersHorizontal,
 } from "lucide-react";
 import { useSettingsStore } from "../../store/settings.store";
+import {
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import ProfileDropdown from "../profile/ProfileDropdown";
 const Navbar = () => {
   const { darkMode, toggleDarkMode } =
   useSettingsStore();
+  const [isProfileOpen, setIsProfileOpen] =
+  useState(false);
+
+const profileRef =
+  useRef<HTMLDivElement>(null);
+  useEffect(() => {
+  const handleClickOutside = (
+    event: MouseEvent
+  ) => {
+    if (
+      profileRef.current &&
+      !profileRef.current.contains(
+        event.target as Node
+      )
+    ) {
+      setIsProfileOpen(false);
+    }
+  };
+
+  document.addEventListener(
+    "mousedown",
+    handleClickOutside
+  );
+
+  return () => {
+    document.removeEventListener(
+      "mousedown",
+      handleClickOutside
+    );
+  };
+}, []);
   return (
     <header
       className="
@@ -99,25 +137,9 @@ const Navbar = () => {
             relative
           "
         >
-          <Bell
-            size={18}
-            className="
-              text-slate-600
-              dark:text-slate-400
-            "
-          />
+        
 
-          <span
-            className="
-              absolute
-              top-2
-              right-2
-              w-2
-              h-2
-              bg-red-500
-              rounded-full
-            "
-          />
+          
         </button>
 
         <button
@@ -148,19 +170,40 @@ const Navbar = () => {
   />
 </button>
 
-        <img
-          src="https://i.pravatar.cc/100"
-          alt="profile"
-          className="
-            w-10
-            h-10
-            rounded-full
-            object-cover
-            border
-            border-slate-200
-            dark:border-slate-700
-          "
-        />
+       <div
+  className="relative"
+  ref={profileRef}
+>
+  <button
+    onClick={() =>
+      setIsProfileOpen(
+        !isProfileOpen
+      )
+    }
+  >
+    <img
+      src="https://i.pravatar.cc/100"
+      alt="profile"
+      className="
+        w-10
+        h-10
+        rounded-full
+        object-cover
+        border
+        border-slate-200
+        dark:border-slate-700
+        cursor-pointer
+      "
+    />
+  </button>
+
+  <ProfileDropdown
+    isOpen={isProfileOpen}
+    onClose={() =>
+      setIsProfileOpen(false)
+    }
+  />
+</div>
       </div>
     </header>
   );

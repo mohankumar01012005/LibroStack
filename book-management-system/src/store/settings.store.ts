@@ -2,6 +2,21 @@ import { create } from "zustand";
 
 import { persist } from "zustand/middleware";
 
+const initialDarkMode =
+  localStorage.getItem(
+    "darkMode"
+  ) === "true";
+
+if (initialDarkMode) {
+  document.documentElement.classList.add(
+    "dark"
+  );
+} else {
+  document.documentElement.classList.remove(
+    "dark"
+  );
+}
+
 interface SettingsStore {
   name: string;
 
@@ -27,18 +42,8 @@ interface SettingsStore {
 
   togglePrivacyProtection: () => void;
 }
-const storedDarkMode =
-  localStorage.getItem(
-    "darkMode"
-  ) === "true";
 
-if (storedDarkMode) {
-  document.documentElement.classList.add(
-    "dark"
-  );
-}
 export const useSettingsStore =
-
   create<SettingsStore>()(
     persist(
       (set, get) => ({
@@ -48,7 +53,8 @@ export const useSettingsStore =
 
         notifications: true,
 
-darkMode: storedDarkMode,
+        darkMode:
+          initialDarkMode,
 
         privacyProtection: true,
 
@@ -75,31 +81,32 @@ darkMode: storedDarkMode,
               })
             ),
 
-     toggleDarkMode: () => {
-  const current =
-    get().darkMode;
+        toggleDarkMode:
+          () => {
+            const next =
+              !get().darkMode;
 
-  const next = !current;
+            if (next) {
+              document.documentElement.classList.add(
+                "dark"
+              );
+            } else {
+              document.documentElement.classList.remove(
+                "dark"
+              );
+            }
 
-  if (next) {
-    document.documentElement.classList.add(
-      "dark"
-    );
-  } else {
-    document.documentElement.classList.remove(
-      "dark"
-    );
-  }
+            localStorage.setItem(
+              "darkMode",
+              JSON.stringify(
+                next
+              )
+            );
 
-  localStorage.setItem(
-    "darkMode",
-    JSON.stringify(next)
-  );
-
-  set({
-    darkMode: next,
-  });
-},
+            set({
+              darkMode: next,
+            });
+          },
 
         togglePrivacyProtection:
           () =>

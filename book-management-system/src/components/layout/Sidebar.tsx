@@ -9,8 +9,49 @@ import {
   navigationItems,
   bottomNavigationItems,
 } from "../../constants/navigation";
+import {
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import ProfileDropdown from "../profile/ProfileDropdown";
+
 
 const Sidebar = () => {
+
+  const [isProfileOpen, setIsProfileOpen] =
+  useState(false);
+
+const profileRef =
+  useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+  const handleClickOutside = (
+    event: MouseEvent
+  ) => {
+    if (
+      profileRef.current &&
+      !profileRef.current.contains(
+        event.target as Node
+      )
+    ) {
+      setIsProfileOpen(false);
+    }
+  };
+
+  document.addEventListener(
+    "mousedown",
+    handleClickOutside
+  );
+
+  return () => {
+    document.removeEventListener(
+      "mousedown",
+      handleClickOutside
+    );
+  };
+}, []);
   return (
     <aside
       className="
@@ -32,7 +73,16 @@ const Sidebar = () => {
         duration-300
       "
     >
-      <div className="flex flex-col h-full px-4 py-6">
+      <div
+  className="
+    flex
+    flex-col
+    h-full
+    px-4
+    py-6
+    overflow-visible
+  "
+>
         {/* Logo */}
         <div className="mb-10 px-3">
           <h1 className="text-3xl font-bold text-blue-600">
@@ -132,59 +182,96 @@ const Sidebar = () => {
 
 
           {/* Profile */}
-          <div className="flex items-center justify-between mt-6 px-3">
-            <div className="flex items-center gap-3">
-              <img
-                src="https://i.pravatar.cc/100"
-                alt="profile"
-                className="
-                  w-10
-                  h-10
-                  rounded-full
-                  object-cover
-                  border
-                  border-slate-200
-                  dark:border-slate-700
-                "
-              />
+<div
 
-              <div>
-                <p
-                  className="
-                    text-sm
-                    font-medium
-                    text-slate-800
-                    dark:text-white
-                  "
-                >
-                  Alex Rivera
-                </p>
+ className="
+ 
+  flex
+  items-center
+  justify-between
+  mt-6
+  px-3
+  relative
+  overflow-visible
+"
+  ref={profileRef}
+>
+  <button
+    onClick={() =>
+      setIsProfileOpen(
+        !isProfileOpen
+      )
+    }
+    className="
+      flex
+      items-center
+      gap-3
+      flex-1
+      text-left
+      cursor-pointer
+    "
+  >
+    <img
+      src="https://i.pravatar.cc/100"
+      alt="profile"
+      className="
+        w-10
+        h-10
+        rounded-full
+        object-cover
+        border
+        border-slate-200
+        dark:border-slate-700
+      "
+    />
 
-                <p
-                  className="
-                    text-xs
-                    text-slate-500
-                    dark:text-slate-400
-                  "
-                >
-                  Product Reader
-                </p>
-              </div>
-            </div>
+    <div>
+      <p
+        className="
+          text-sm
+          font-medium
+          text-slate-800
+          dark:text-white
+        "
+      >
+        Alex Rivera
+      </p>
 
-            <button
-              className="
-                text-slate-500
-                dark:text-slate-400
-                hover:text-red-500
-                transition-all
-              "
-            >
-              <LogOut size={18} />
-            </button>
+      <p
+        className="
+          text-xs
+          text-slate-500
+          dark:text-slate-400
+        "
+      >
+        Product Reader
+      </p>
+    </div>
+  </button>
+
+  <button
+    className="
+      text-slate-500
+      dark:text-slate-400
+      hover:text-red-500
+      transition-all
+    "
+  >
+    <LogOut size={18} />
+  </button>
+
+  <ProfileDropdown
+    isOpen={isProfileOpen}
+    onClose={() =>
+      setIsProfileOpen(false)
+    }
+  />
+</div>
+
+          
           </div>
         </div>
-      </div>
+      
     </aside>
   );
 };
